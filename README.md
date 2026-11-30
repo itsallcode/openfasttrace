@@ -36,7 +36,7 @@ Sonarcloud status:
 * [🔌 Extending OpenFastTrace With Plugins](https://openfasttrace.itsallcode.org/plugins.html)
 * [💲 Command Line Usage](core/src/main/resources/usage.txt)
 * [🛠 IntelliJ Plugin (PyCharm, Clion, etc.)](https://github.com/itsallcode/openfasttrace-intellij-plugin)
-* [🤖 Agent Skills](.agents/skills)
+* [🤖 Agent Skills (MIT-licensed)](https://github.com/itsallcode/openfasttrace-ai-skills)
 * [🛡️ Security Policy](SECURITY.md)
 * [♻️ Project Lifecycle and Deprecations](doc/user_guide/product_lifecycle/product_lifecycle.md)
 

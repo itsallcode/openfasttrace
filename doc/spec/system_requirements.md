@@ -19,6 +19,7 @@ The OFT's goals are
 * Automation friendly
 * Useful
 * Platform independent
+* Accessible
 
 A requirement tracing suite must be fast in order to be used. Development time is precious and requirement tracing does not have a high priority compared to building and testing the software regularly. This means that tracing will only be accepted by the users if it does not eat away their development time.
 
@@ -27,6 +28,8 @@ Requirement tracing is a recurring and frankly quite boring task best performed 
 It looks strange first that "useful" needs to be spelled out as a goal. The reason is that the authors felt that existing tracing tools are mostly optimized for producing proof that you worked according to process - i.e. reports that you can shelve until an quality auditor wants to see them. While OFT can do this too, it is not a main goal. Instead OFT wants to help developers and technical writers to find gaps and mismatches in their requirement coverage fast and with as little effort as possible.
 
 OFT aims to help developers independently of their platform. I should not matter if you are developing on Linux, a Mac, BSD, Windows. Also it should not matter which programming language or development environment you are using. OFT aims to be portable and provide interfaces that allow integration into your existing toolchain.
+
+OFT aims to be usable by all members of a team, including the ones who work with assistance tools. That is why OFT is a command line tool with no interactive mode: it writes its output once, as plain text, in reading order, without moving a cursor or redrawing a screen. Reports contain nothing but text, they scale with the font size of the viewer, and information is never transported by color alone. Where OFT does use color, it also offers color schemes that replace colors by font styles or leave both out. The user guide describes these features in the section about [Accessibility](../user_guide/accessibility/accessibility.md).
 
 ### Terminology
 

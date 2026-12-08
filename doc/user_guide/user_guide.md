@@ -23,4 +23,5 @@ OFT is a requirement tracing tool. It helps you make sure that all defined requi
 * [Reference](reference/reference.md)
 * [OFT API](oft_api/oft_api.md)
 * [Tool Support](tool_support/tool_support.md)
+* [Accessibility](accessibility/accessibility.md)
 * [Product Lifecycle](product_lifecycle/product_lifecycle.md)

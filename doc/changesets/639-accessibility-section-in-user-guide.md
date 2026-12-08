@@ -30,11 +30,17 @@ In scope:
   * the text-browser friendly website.
 * Naming the accessibility goal in the introduction of the system requirements so the
   user guide section has a normative anchor.
+* Correcting the documented value of the `-c` / `--color-scheme` option in
+  `core/src/main/resources/usage.txt` and `doc/man/man_1.md`. Both advertise
+  `black-and-white`, which the CLI rejects: `CommandLineInterpreter` matches the
+  `ColorScheme` enum names, so only `black_and_white`, `monochrome` and `color` are
+  accepted. Found while verifying the examples for the new section.
 * A changelog entry under "Documentation".
 
 Out of scope:
 
-* Changing behavior of the reporters, the CLI, or the website.
+* Changing behavior of the reporters, the CLI, or the website. In particular the CLI keeps
+  accepting the underscore spelling only; the documentation is what gets fixed.
 * Adding new color schemes or accessibility options.
 * Adding new specification items for individual accessibility properties; the features
   described are already traced (e.g. `req~monochrome-plain-text-report-with-font-style~1`,
@@ -67,9 +73,19 @@ Structure the new page the way a user with assistive tooling would approach OFT:
 4. Link to the existing detailed reference pages (`OFT Command Line`,
    `Console Tracing Report`) instead of duplicating them.
 
-Use the color scheme value `black_and_white` as the user guide reference page does; that
-is the value the CLI accepts (`ColorScheme` enum names, matched case-insensitively by
-`CommandLineInterpreter`).
+Use the color scheme value `black_and_white` throughout: the CLI converts the option value
+to upper case and looks it up in the `ColorScheme` enum, so only the enum names
+`black_and_white`, `monochrome` and `color` are accepted. The usage text and the man page
+still advertise the hyphenated `black-and-white`, which the CLI rejects with
+"Cannot convert value 'black-and-white' to enum". We fix the documentation to match the
+implementation instead of adding a second spelling to the CLI, which would give users two
+ways to write the same option value.
+
+Build and verify with the same command the CI build job uses, so local and CI runs match:
+
+```bash
+mvn --batch-mode -T 1C clean verify -Dossindex.skip=true -Djava.version=17
+```
 
 ## Task List
 
@@ -91,11 +107,19 @@ is the value the CLI accepts (`ColorScheme` enum names, matched case-insensitive
 - [x] Add the section to the list on `doc/user_guide/user_guide.md`
 - [x] Give the new page `nav_order: 7` and move `product_lifecycle.md` to `nav_order: 8`
       so "Accessibility" sits before "Product Lifecycle"
+- [x] Correct the documented color scheme value to `black_and_white` in
+      `core/src/main/resources/usage.txt` and `doc/man/man_1.md`
 
 ### Verification
 
 - [x] Keep the OpenFastTrace trace clean (`./oft-self-trace.sh`)
-- [x] Keep required build and plugin verification tasks green (`mvn -T 1C verify`)
+- [x] Keep required build and plugin verification tasks green
+      (`mvn --batch-mode -T 1C clean verify -Dossindex.skip=true -Djava.version=17`)
+- [x] Verify the documented color scheme values against the built CLI: `black_and_white`,
+      `monochrome` and `color` are accepted, `black-and-white` is rejected
+- [x] Verify the documented report options against the built CLI: `-f` writes a report
+      without escape sequences even with `-c color`, and
+      `--details-section-display expand` opens all item details in the HTML report
 - [x] Check the new and changed Markdown against the repository markdownlint config
 - [x] Check the new relative links resolve (broken links checker runs in CI)
 

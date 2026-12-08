@@ -117,7 +117,7 @@ fulfills that demand.
   comma-separated list `TYPES`.
 
 `-c`, `--color-scheme SCHEME`
-: Select the output color scheme: `black-and-white`, `monochrome`, or `color`.
+: Select the output color scheme: `black_and_white`, `monochrome`, or `color`.
   The default is `color`. This option is ignored when `-f` is set.
 
 `-f`, `--output-file PATH`

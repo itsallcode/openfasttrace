@@ -275,8 +275,7 @@ The ID is a unique key through which the specification item can be referenced. I
 
 The title is a short summary of the specification item, mostly intended to appear in overview lists.
 
-If specified, the status of the item must be one of `approved`, `proposed`,
-`draft`, or `rejected`.
+If specified, the status of the item must be one of `approved`, `proposed`, `draft`, or `rejected`.
 
 The description contains the normative part of the specification.
 
@@ -390,9 +389,7 @@ Needs: dsn
 ##### Report Unknown Lightweight-Markup Statuses
 `req~report-unknown-lightweight-markup-statuses~1`
 
-OFT reports a warning when a Markdown or reStructuredText parser encounters a
-`Status:` declaration whose value does not identify a known specification-item
-status.
+OFT reports a warning when a Markdown or reStructuredText parser encounters a `Status:` declaration whose value does not identify a known specification-item status.
 
 Covers:
 

@@ -8,7 +8,9 @@ import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import java.util.stream.Stream;
 
-/** Records messages from a logger for assertions in tests. */
+/**
+ * Records messages from a logger for assertions in tests.
+ */
 public final class RecordingLogHandler extends Handler implements AutoCloseable
 {
     private final Logger logger;
@@ -18,8 +20,10 @@ public final class RecordingLogHandler extends Handler implements AutoCloseable
     /**
      * Attaches this handler and sets the logger level until it is closed.
      *
-     * @param logger logger to observe
-     * @param level level to set on the logger
+     * @param logger
+     *            logger to observe
+     * @param level
+     *            level to set on the logger
      */
     public RecordingLogHandler(final Logger logger, final Level level)
     {
@@ -32,7 +36,8 @@ public final class RecordingLogHandler extends Handler implements AutoCloseable
     /**
      * Records the supplied log record.
      *
-     * @param logRecord record to store
+     * @param logRecord
+     *            record to store
      */
     @Override
     public void publish(final LogRecord logRecord)
@@ -40,20 +45,28 @@ public final class RecordingLogHandler extends Handler implements AutoCloseable
         this.records.add(logRecord);
     }
 
-    /** @return a stream of recorded log records */
+    /**
+     * Returns the recorded log records.
+     *
+     * @return a stream of recorded log records
+     */
     public Stream<LogRecord> getLogRecords()
     {
         return this.records.stream();
     }
 
-    /** Does nothing because records are kept in memory. */
+    /**
+     * Does nothing because records are kept in memory.
+     */
     @Override
     public void flush()
     {
         // Nothing to flush.
     }
 
-    /** Detaches this handler and restores the logger's original level. */
+    /**
+     * Detaches this handler and restores the logger's original level.
+     */
     @Override
     public void close()
     {

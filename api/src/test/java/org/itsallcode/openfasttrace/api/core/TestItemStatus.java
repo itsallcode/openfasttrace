@@ -1,25 +1,23 @@
-package org.itsallcode.openfasttrace.core;
+package org.itsallcode.openfasttrace.api.core;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import org.itsallcode.openfasttrace.api.core.ItemStatus;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class TestItemStatus
 {
-
     // [utest->dsn~specification-item~4]
-    @Test
-    void testParseString()
+    @ParameterizedTest
+    @CsvSource({ "approved, APPROVED", "Approved, APPROVED", "dRaft, DRAFT", "PROPOSED, PROPOSED",
+            "ReJeCtEd, REJECTED" })
+    void testParseString(final String text, final ItemStatus expected)
     {
-        assertThat(ItemStatus.parseString("approved"), equalTo(ItemStatus.APPROVED));
-        assertThat(ItemStatus.parseString("Approved"), equalTo(ItemStatus.APPROVED));
-        assertThat(ItemStatus.parseString("dRaft"), equalTo(ItemStatus.DRAFT));
-        assertThat(ItemStatus.parseString("PROPOSED"), equalTo(ItemStatus.PROPOSED));
-        assertThat(ItemStatus.parseString("ReJeCtEd"), equalTo(ItemStatus.REJECTED));
+        assertThat(ItemStatus.parseString(text), equalTo(expected));
     }
 
     // [utest->dsn~specification-item~4]

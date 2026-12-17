@@ -106,7 +106,9 @@ Needs: impl, utest
 
 ### Agent Skills & Critical Files
 
-- **Detailed Skills**: See [`.agents/skills`](.agents/skills) for domain knowledge (ID syntax, keywords).
+- **Detailed Skills**: The skills have moved to the MIT-licensed
+  [OpenFastTrace AI Skills repository](https://github.com/itsallcode/openfasttrace-ai-skills).
+  Do not use or update the deprecated stubs in [`.agents/skills`](.agents/skills).
 - **Key Resources**:
   - `README.md`: General overview.
   - `doc/developer_guide/developer_guide.md`: Detailed build and internal info.

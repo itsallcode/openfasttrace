@@ -82,3 +82,5 @@ The ID of the implementation comes from the Tag Importer and is for its most par
 In the square brackets you find the status of the link.
 
 Just in case you are wondering about the extra spaces in some places of the report, those exist as padding to align multiple similar items in lists.
+
+The colors and font styles you see in this report are an additional cue, never the only way to recognize a status. Everything they highlight is also spelled out in text, and you can turn them off with `--color-scheme`. See [Accessibility](../accessibility/accessibility.md) for the available color schemes and when to use which.

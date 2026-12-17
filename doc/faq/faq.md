@@ -35,7 +35,9 @@ The GPL v3 is the best way to ensure that OpenFastTrace remains free and accessi
 
 ### Why are the AI Skills Licensed Under MIT License Then?
 
-Users typically heavily customize AI skills. Us picking the MIT license acknowledges that there is often little value in sharing these customizations. We are still happy if you share your improvements with the community, though.
+The AI skills have moved to the separate, MIT-licensed
+[OpenFastTrace AI Skills repository](https://github.com/itsallcode/openfasttrace-ai-skills).
+Users typically heavily customize AI skills. Picking the MIT license acknowledges that there is often little value in sharing these customizations. We are still happy if you share your improvements with the community, though.
 
 ### Can I use the OFT Logo in my Project? I Want to Build an Integration.
 

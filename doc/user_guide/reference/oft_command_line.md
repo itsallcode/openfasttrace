@@ -129,6 +129,9 @@ The available color schemes are
 `color`
 :: Color output. Also enables font style on the console.
 
+OFT ignores this option if you also set `-f`. A report written to a file never contains escape sequences.
+
+If you work with assistance tools or cannot distinguish the colors well, `monochrome` replaces colors by font styles and `black_and_white` turns both off. See [Accessibility](../accessibility/accessibility.md) for details.
 
     -l, --log-level <log level>
     

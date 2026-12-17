@@ -1,4 +1,4 @@
-# OpenFastTrace 4.12.1, Unreleased on GitHub
+# OpenFastTrace 4.12.1, released 2026-11-27
 
 Code name: Compressed Native Release Packages
 

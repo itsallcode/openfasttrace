@@ -30,7 +30,7 @@ Converting options:
 Common options: 
   -a, --wanted-artifact-types  Import only specification items contained in the
                                comma-separated list
-  -c, --color-scheme scheme    Color scheme for output. One of "black-and-white",
+  -c, --color-scheme scheme    Color scheme for output. One of "black_and_white",
                                "monochrome", "color". Defaults to "color".
                                Note that this option is ignored when -f is also
                                set.

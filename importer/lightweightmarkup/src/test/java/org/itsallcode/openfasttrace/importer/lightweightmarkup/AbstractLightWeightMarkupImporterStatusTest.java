@@ -2,6 +2,7 @@ package org.itsallcode.openfasttrace.importer.lightweightmarkup;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -36,12 +37,12 @@ class AbstractLightWeightMarkupImporterStatusTest
             final StatusImporterStub importer = new StatusImporterStub(listener);
             importer.nextLine(new LineContext(7, null, "in review", null));
 
-            verify(listener).setStatus(ItemStatus.UNKNOWN);
             final ArgumentCaptor<LogRecord> captor = ArgumentCaptor.forClass(LogRecord.class);
-            verify(handler).publish(captor.capture());
-            assertThat(captor.getValue().getLevel(), equalTo(Level.WARNING));
-            assertThat(captor.getValue().getMessage(),
-                    equalTo("Found unknown status 'in review' in 'spec.md:7'."));
+            assertAll(() ->verify(listener).setStatus(ItemStatus.UNKNOWN),
+                () -> verify(handler).publish(captor.capture()),
+                () -> assertThat(captor.getValue().getLevel(), equalTo(Level.WARNING)),
+                () -> assertThat(captor.getValue().getMessage(),
+                    equalTo("Found unknown status 'in review' in 'spec.md:7'.")));
         }
         finally
         {

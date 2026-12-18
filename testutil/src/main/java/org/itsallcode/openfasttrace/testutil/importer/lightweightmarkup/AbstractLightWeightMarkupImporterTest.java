@@ -8,7 +8,6 @@ import static org.itsallcode.openfasttrace.testutil.core.ItemBuilderFactory.item
 import java.nio.file.Path;
 import java.util.List;
 import java.util.logging.Level;
-import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
@@ -29,8 +28,6 @@ public abstract class AbstractLightWeightMarkupImporterTest
 {
     private static final String FILENAME = "the_file.md";
     private static final Path PATH = Path.of("/a/b/c.markdown");
-    private static final Logger LOGGER = Logger.getLogger(
-            "org.itsallcode.openfasttrace.importer.lightweightmarkup.AbstractLightWeightMarkupImporter");
     private static final String NL = System.lineSeparator();
     private static final Pattern TITLE_PLACEHOLDER = Pattern.compile("\\$\\{title\\(\"([^\"]+)\", (\\d+)\\)}");
     private final int titleLocationOffset;
@@ -637,7 +634,7 @@ public abstract class AbstractLightWeightMarkupImporterTest
     @Test
     void testUnknownStatusIsRetainedAndLogsWarning()
     {
-        try (final RecordingLogHandler logHandler = new RecordingLogHandler(LOGGER, Level.WARNING))
+        try (final RecordingLogHandler logHandler = RecordingLogHandler.of(Level.WARNING))
         {
             assertImport("status.md", """
                     `req~unknown-status~1`

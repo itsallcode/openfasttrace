@@ -295,7 +295,7 @@ class TestSpecobjectImporter
     @Test
     void testCustomTagsWithoutNamespacesLogsWarning()
     {
-        try (final RecordingLogHandler logHandler = new RecordingLogHandler(Logger.getLogger(""), Level.WARNING))
+        try (final RecordingLogHandler logHandler = RecordingLogHandler.of(Level.WARNING))
         {
             importFromString("""
                     <specdocument>\
@@ -319,7 +319,7 @@ class TestSpecobjectImporter
     @Test
     void testCustomTagsWithNamespacesLogsNoWarning()
     {
-        try (final RecordingLogHandler logHandler = new RecordingLogHandler(Logger.getLogger(""), Level.WARNING))
+        try (final RecordingLogHandler logHandler = RecordingLogHandler.of(Level.WARNING))
         {
             importFromString("""
                     <specdocument xmlns:x="http://extension">
@@ -341,7 +341,7 @@ class TestSpecobjectImporter
     @Test
     void testCustomTagsWithNamespacesPlusOftNamespaceLogsNoWarning()
     {
-        try (final RecordingLogHandler logHandler = new RecordingLogHandler(Logger.getLogger(""), Level.WARNING))
+        try (final RecordingLogHandler logHandler = RecordingLogHandler.of(Level.WARNING))
         {
             importFromString("""
                     <specdocument xmlns="https://github.com/itsallcode/openfasttrace"

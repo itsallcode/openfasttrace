@@ -26,11 +26,13 @@ To use OpenFastTrace as a dependency in your [Maven](https://maven.apache.org) p
     <dependency>
         <groupId>org.itsallcode.openfasttrace</groupId>
         <artifactId>openfasttrace</artifactId>
-        <version>4.12.2</version>
+        <version>VERSION</version>
         <scope>compile</scope>
     </dependency>
 </dependencies>
 ```
+
+Please replace `VERSION` with the actual version. You can check out the latest version on OFT's [release page](https://github.com/itsallcode/openfasttrace/releases).
 
 ### Getting OFT via Gradle
 
@@ -38,7 +40,7 @@ To use OpenFastTrace as a dependency in your [Gradle](https://gradle.org/) proje
 
 ```groovy
 dependencies {
-    compile "org.itsallcode.openfasttrace:openfasttrace:4.12.2"
+    compile "org.itsallcode.openfasttrace:openfasttrace:VERSION"
 }
 ```
 

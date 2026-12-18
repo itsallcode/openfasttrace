@@ -1,6 +1,6 @@
 # OpenFastTrace 4.12.2, Unreleased on GitHub
 
-Code name: Reject Unknown Specification-Item Statuses
+Code name: Detect Unknown Specification-Item Statuses
 
 ## Summary
 
@@ -8,7 +8,7 @@ OpenFastTrace now reports unknown `Status:` values in Markdown and reStructuredT
 
 ## Bugfixes
 
-* #646: Reject unknown specification-item statuses in lightweight markup
+* #646: Detect unknown specification-item statuses in lightweight markup
 
 ## Documentation
 

@@ -7,6 +7,8 @@ import static org.itsallcode.openfasttrace.testutil.core.ItemBuilderFactory.item
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
@@ -15,6 +17,7 @@ import org.itsallcode.openfasttrace.api.core.*;
 import org.itsallcode.openfasttrace.api.importer.ImporterFactory;
 import org.itsallcode.openfasttrace.testutil.core.ItemBuilderFactory;
 import org.itsallcode.openfasttrace.testutil.importer.ImportAssertions;
+import org.itsallcode.openfasttrace.testutil.log.RecordingLogHandler;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.*;
@@ -26,6 +29,8 @@ public abstract class AbstractLightWeightMarkupImporterTest
 {
     private static final String FILENAME = "the_file.md";
     private static final Path PATH = Path.of("/a/b/c.markdown");
+    private static final Logger LOGGER = Logger.getLogger(
+            "org.itsallcode.openfasttrace.importer.lightweightmarkup.AbstractLightWeightMarkupImporter");
     private static final String NL = System.lineSeparator();
     private static final Pattern TITLE_PLACEHOLDER = Pattern.compile("\\$\\{title\\(\"([^\"]+)\", (\\d+)\\)}");
     private final int titleLocationOffset;
@@ -626,6 +631,27 @@ public abstract class AbstractLightWeightMarkupImporterTest
                         .status(ItemStatus.DRAFT)
                         .location("status.MD", 1)
                         .build()));
+    }
+
+    // [utest->dsn~lightweight-markup.specification-item-status~2]
+    @Test
+    void testUnknownStatusIsRetainedAndLogsWarning()
+    {
+        try (final RecordingLogHandler logHandler = RecordingLogHandler.forLogger(LOGGER, Level.WARNING))
+        {
+            assertImport("status.md", """
+                    `req~unknown-status~1`
+                    Status: in review
+                    `req~approved-status~1`
+                    Status: approved
+                    """, contains(
+                    item().id("req", "unknown-status", 1).status(ItemStatus.UNKNOWN)
+                            .location("status.md", 1).build(),
+                    item().id("req", "approved-status", 1).status(ItemStatus.APPROVED)
+                            .location("status.md", 3).build()));
+            assertThat(logHandler.getLogRecords().anyMatch(logRecord -> logRecord.getLevel() == Level.WARNING
+                    && logRecord.getMessage().contains("Found unknown status 'in review'")), equalTo(true));
+        }
     }
 
     // [impl -> dsn~md.specification-item-id-format~4] with UTF-8

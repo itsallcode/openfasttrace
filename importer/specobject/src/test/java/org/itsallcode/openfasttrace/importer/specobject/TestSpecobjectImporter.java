@@ -12,13 +12,13 @@ import java.io.StringReader;
 import java.nio.file.Paths;
 import java.util.*;
 import java.util.logging.*;
-import java.util.stream.Stream;
 
 import org.itsallcode.openfasttrace.api.core.*;
 import org.itsallcode.openfasttrace.api.importer.ImportEventListener;
 import org.itsallcode.openfasttrace.api.importer.input.InputFile;
 import org.itsallcode.openfasttrace.importer.xmlparser.XmlParserFactory;
 import org.itsallcode.openfasttrace.testutil.importer.input.StreamInput;
+import org.itsallcode.openfasttrace.testutil.log.RecordingLogHandler;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -295,7 +295,7 @@ class TestSpecobjectImporter
     @Test
     void testCustomTagsWithoutNamespacesLogsWarning()
     {
-        try (final RecordingLogHandler logHandler = new RecordingLogHandler())
+        try (final RecordingLogHandler logHandler = RecordingLogHandler.forRootLogger(Level.WARNING))
         {
             importFromString("""
                     <specdocument>\
@@ -319,7 +319,7 @@ class TestSpecobjectImporter
     @Test
     void testCustomTagsWithNamespacesLogsNoWarning()
     {
-        try (final RecordingLogHandler logHandler = new RecordingLogHandler())
+        try (final RecordingLogHandler logHandler = RecordingLogHandler.forRootLogger(Level.WARNING))
         {
             importFromString("""
                     <specdocument xmlns:x="http://extension">
@@ -341,7 +341,7 @@ class TestSpecobjectImporter
     @Test
     void testCustomTagsWithNamespacesPlusOftNamespaceLogsNoWarning()
     {
-        try (final RecordingLogHandler logHandler = new RecordingLogHandler())
+        try (final RecordingLogHandler logHandler = RecordingLogHandler.forRootLogger(Level.WARNING))
         {
             importFromString("""
                     <specdocument xmlns="https://github.com/itsallcode/openfasttrace"
@@ -359,39 +359,4 @@ class TestSpecobjectImporter
         }
     }
 
-    private static class RecordingLogHandler extends ConsoleHandler implements AutoCloseable
-    {
-
-        private final Logger rootLogger;
-        private final List<LogRecord> logRecords = new ArrayList<>();
-
-        public RecordingLogHandler()
-        {
-            super();
-            rootLogger = Logger.getLogger("");
-            rootLogger.setLevel(Level.WARNING);
-            rootLogger.addHandler(this);
-        }
-
-        @Override
-        public void publish(final LogRecord logRecord)
-        {
-            logRecords.add(logRecord);
-            super.publish(logRecord);
-        }
-
-        public Stream<LogRecord> getLogRecords()
-        {
-            return logRecords.stream();
-        }
-
-        @Override
-        public void close()
-        {
-            Arrays.stream(rootLogger.getHandlers())
-                    .filter((RecordingLogHandler.class::isInstance))
-                    .forEach(rootLogger::removeHandler);
-            super.close();
-        }
-    }
 }

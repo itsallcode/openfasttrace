@@ -18,18 +18,26 @@ public final class RecordingLogHandler extends Handler implements AutoCloseable
     private final List<LogRecord> records = new ArrayList<>();
 
     /**
-     * Create a recording log handler with the given log level.
+     * Records messages propagated to the root logger.
      *
-     * @param level
-     *          level to set on the logger
-     * @return
-     *          new {@link RecordingLogHandler} instance
+     * @param level level to set on the root logger
+     * @return a handler attached to the root logger
      */
-    public static RecordingLogHandler of(final Level level)
+    public static RecordingLogHandler forRootLogger(final Level level)
     {
-        final Class<?> callerClass = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE)
-                .getCallerClass();
-        return new RecordingLogHandler(Logger.getLogger(callerClass.getName()), level);
+        return forLogger(Logger.getLogger(""), level);
+    }
+
+    /**
+     * Records messages propagated to the given logger.
+     *
+     * @param logger logger to observe
+     * @param level level to set on the logger
+     * @return a handler attached to the given logger
+     */
+    public static RecordingLogHandler forLogger(final Logger logger, final Level level)
+    {
+        return new RecordingLogHandler(logger, level);
     }
 
     /**

@@ -177,30 +177,15 @@ public abstract class AbstractLightWeightMarkupImporterTest
     }
 
     // [utest -> dsn~md.covers-single-line~1]
-    @Test
-    void testSpecificationItemCoversInline()
+    @ParameterizedTest
+    @ValueSource(strings = {"feat~item-b~1", "`feat~item-b~1`"})
+    void testSpecificationItemCoversInline(final String coveredId)
     {
         assertImport(PATH, """
                 `req~item-a~2`
 
-                Covers: feat~item-b~1
-                """,
-                contains(item()
-                        .id("req", "item-a", 2)
-                        .addCoveredId("feat", "item-b", 1)
-                        .location(PATH.toString(), 1)
-                        .build()));
-    }
-
-    // [utest -> dsn~md.covers-single-line~1]
-    @Test
-    void testSpecificationItemCoversInlineWithBackticks()
-    {
-        assertImport(PATH, """
-                `req~item-a~2`
-
-                Covers: `feat~item-b~1`
-                """,
+                Covers: %s
+                """.formatted(coveredId),
                 contains(item()
                         .id("req", "item-a", 2)
                         .addCoveredId("feat", "item-b", 1)

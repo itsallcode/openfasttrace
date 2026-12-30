@@ -516,6 +516,31 @@ public abstract class AbstractLightWeightMarkupImporterTest
                                 .build()));
     }
 
+    // [utest -> dsn~md.artifact-forwarding-notation~1]
+    @Test
+    void testForwardingMultipleArtifactTypesAfterNeeds()
+    {
+        assertImport(FILENAME, """
+                req~foo~1
+                Needs: dsn
+                dsn-->impl, utest:req~foo~1
+                """,
+                contains(
+                        item()
+                                .id("req", "foo", 1)
+                                .location(FILENAME, 1)
+                                .addNeedsArtifactType("dsn")
+                                .build(),
+                        item()
+                                .id("dsn", "foo", 1)
+                                .addCoveredId("req", "foo", 1)
+                                .addNeedsArtifactType("impl")
+                                .addNeedsArtifactType("utest")
+                                .location(FILENAME, 3)
+                                .forwards(true)
+                                .build()));
+    }
+
     @Test
     void testComplexRequirement()
     {

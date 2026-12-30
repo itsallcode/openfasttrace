@@ -177,30 +177,15 @@ public abstract class AbstractLightWeightMarkupImporterTest
     }
 
     // [utest -> dsn~md.covers-single-line~1]
-    @Test
-    void testSpecificationItemCoversInline()
+    @ParameterizedTest
+    @ValueSource(strings = {"feat~item-b~1", "`feat~item-b~1`"})
+    void testSpecificationItemCoversInline(final String coveredId)
     {
         assertImport(PATH, """
                 `req~item-a~2`
 
-                Covers: feat~item-b~1
-                """,
-                contains(item()
-                        .id("req", "item-a", 2)
-                        .addCoveredId("feat", "item-b", 1)
-                        .location(PATH.toString(), 1)
-                        .build()));
-    }
-
-    // [utest -> dsn~md.covers-single-line~1]
-    @Test
-    void testSpecificationItemCoversInlineWithBackticks()
-    {
-        assertImport(PATH, """
-                `req~item-a~2`
-
-                Covers: `feat~item-b~1`
-                """,
+                Covers: %s
+                """.formatted(coveredId),
                 contains(item()
                         .id("req", "item-a", 2)
                         .addCoveredId("feat", "item-b", 1)
@@ -511,6 +496,31 @@ public abstract class AbstractLightWeightMarkupImporterTest
                                 .id("dsn", "bar", 2)
                                 .addCoveredId("req", "bar", 2)
                                 .addNeedsArtifactType("impl")
+                                .location(FILENAME, 3)
+                                .forwards(true)
+                                .build()));
+    }
+
+    // [utest -> dsn~md.artifact-forwarding-notation~1]
+    @Test
+    void testForwardingMultipleArtifactTypesAfterNeeds()
+    {
+        assertImport(FILENAME, """
+                req~foo~1
+                Needs: dsn
+                dsn-->impl, utest:req~foo~1
+                """,
+                contains(
+                        item()
+                                .id("req", "foo", 1)
+                                .location(FILENAME, 1)
+                                .addNeedsArtifactType("dsn")
+                                .build(),
+                        item()
+                                .id("dsn", "foo", 1)
+                                .addCoveredId("req", "foo", 1)
+                                .addNeedsArtifactType("impl")
+                                .addNeedsArtifactType("utest")
                                 .location(FILENAME, 3)
                                 .forwards(true)
                                 .build()));
